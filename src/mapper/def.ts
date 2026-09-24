@@ -5649,7 +5649,7 @@ export const Mapper: IMapper = {
 
     "SP.Directory.Group": {
         properties: [
-            "members|SP.Directory.Group.Collection", "owners|SP.Directory.Group.Collection"
+            "members|SP.Directory.User.Collection", "owners|SP.Directory.User.Collection"
         ],
 
         delete: {
@@ -5663,14 +5663,16 @@ export const Mapper: IMapper = {
     "SP.Directory.Group.Collection": {
         add: {
             argNames: ["objectId"],
-            requestType: RequestType.Post
+            name: "add(objectId='[[objectId]]')",
+            requestType: RequestType.PostReplace
         },
 
         query: { argNames: ["oData"], requestType: RequestType.OData },
 
         remove: {
             argNames: ["objectId"],
-            requestType: RequestType.Post
+            name: "remove(objectId='[[objectId]]')",
+            requestType: RequestType.PostReplace
         },
 
     },
@@ -5737,14 +5739,16 @@ export const Mapper: IMapper = {
     "SP.Directory.User.Collection": {
         add: {
             argNames: ["objectId", "principalName"],
-            requestType: RequestType.PostWithArgsInBody
+            name: "add(objectId='[[objectId]]',principalName='[[principalName]]')",
+            requestType: RequestType.PostReplace
         },
 
         query: { argNames: ["oData"], requestType: RequestType.OData },
 
         remove: {
             argNames: ["objectId"],
-            requestType: RequestType.PostWithArgsInBody
+            name: "remove(objectId='[[objectId]]')",
+            requestType: RequestType.PostReplace
         },
 
     },
